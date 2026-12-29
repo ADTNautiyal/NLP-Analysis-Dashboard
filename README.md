@@ -1,39 +1,59 @@
-# Pose Estimation
+# NLP Analysis Dashboard
 
-A computer vision project focused on human pose estimation using Python. The project provides a foundation for detecting and visualizing human body poses from visual input.
+An interactive Natural Language Processing (NLP) dashboard built with **Python, FastAPI, spaCy, and NLTK**. It analyzes text and presents linguistic information through an organized web interface.
 
 ## Overview
 
-Human Pose Estimation is a computer vision technique used to identify and track key body landmarks, such as shoulders, elbows, wrists, hips, knees, and ankles.
+The NLP Analysis Dashboard allows users to enter text and explore how a natural language processing pipeline interprets it.
 
-This project explores pose estimation through a Python-based application with a web interface.
+It performs token-level analysis, identifies named entities, examines grammatical structures, and visualizes syntactic relationships using spaCy's displaCy visualization engine.
 
 ## Features
 
-- Human pose estimation using computer vision.
-- Python-based application.
-- Web interface using HTML templates.
-- Organized project structure.
-- Cloudflare Tunnel support for remote access (where configured).
+The application provides seven NLP analysis modules:
+
+1. **Named Entity Recognition (NER)** – Identifies entities such as organizations, people, locations, and monetary values, along with their labels and dependency context.
+
+2. **Part-of-Speech (POS) Tagging** – Identifies grammatical categories and detailed tags for individual tokens.
+
+3. **POS Distribution** – Displays the frequency and percentage distribution of grammatical categories.
+
+4. **Lemmatization** – Converts words into their base dictionary forms.
+
+5. **Stemming** – Reduces words to their root stems using NLTK's Porter Stemmer.
+
+6. **Morphological Analysis** – Displays grammatical and morphological features of individual tokens.
+
+7. **Dependency Parsing** – Visualizes syntactic relationships between words using spaCy's displaCy SVG renderer.
 
 ## Tech Stack
 
-- **Language:** Python
-- **Computer Vision:** As implemented in the project
-- **Frontend:** HTML, CSS
-- **Backend:** Python
-- **Deployment / Tunneling:** Cloudflare Tunnel
+| Technology | Purpose |
+|---|---|
+| Python | Core programming language |
+| FastAPI | Backend API framework |
+| spaCy | NLP processing and linguistic analysis |
+| NLTK | Stemming |
+| Pydantic | Request validation |
+| Jinja2 | HTML template rendering |
+| HTML, CSS, JavaScript | Frontend dashboard |
+| Uvicorn | ASGI server |
 
 ## Project Structure
 
 ```text
-Pose-Estimation/
+nlp-project/
 │
-├── templates/          # HTML templates
-├── cloudflared/        # Cloudflare Tunnel files
-├── main.py             # Main application
-├── requirements.txt    # Python dependencies
-└── README.md           # Project documentation
+├── templates/
+│   └── index.html          # Interactive NLP dashboard
+│
+├── cloudflared/            # Cloudflare Tunnel files
+│
+├── main.py                 # FastAPI application and NLP pipeline
+│
+├── requirements.txt        # Project dependencies
+│
+└── README.md               # Project documentation
 ```
 
 ## Getting Started
@@ -41,8 +61,9 @@ Pose-Estimation/
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/ADTNautiyal/Pose-Estimation.git
-cd Pose-Estimation
+git clone https://github.com/ADTNautiyal/nlp-project.git
+
+cd nlp-project
 ```
 
 ### 2. Create a virtual environment
@@ -54,11 +75,13 @@ python -m venv venv
 ### 3. Activate the environment
 
 **Windows:**
+
 ```bash
 venv\Scripts\activate
 ```
 
 **macOS / Linux:**
+
 ```bash
 source venv/bin/activate
 ```
@@ -69,36 +92,72 @@ source venv/bin/activate
 pip install -r requirements.txt
 ```
 
-### 5. Run the application
+This also installs the spaCy English language model (`en_core_web_sm`) specified in the requirements file.
+
+### 5. Start the application
 
 ```bash
-python main.py
+uvicorn main:app --reload
 ```
 
-Follow the application output for the local URL and open it in your browser.
+### 6. Open the dashboard
 
-## Use Cases
+Visit:
 
-- Human body landmark detection.
-- Computer vision experimentation.
-- Real-time pose analysis (if supported by the implementation).
-- Learning and exploring human pose estimation.
+```text
+http://127.0.0.1:8000
+```
+
+Enter your text in the input area and click **Process Text** to explore the NLP analysis results.
+
+## API Endpoint
+
+The application exposes a text analysis endpoint.
+
+**POST** `/api/analyze`
+
+Example request:
+
+```json
+{
+  "text": "Apple Inc. is acquiring a startup in London for $1 billion."
+}
+```
+
+The API returns structured results containing:
+
+- Named entities
+- POS tags
+- POS distribution
+- Lemmas
+- Stems
+- Morphological features
+- Dependency visualization (SVG)
+
+## Example Input
+
+```text
+Apple Inc. is acquiring a startup in London for $1 billion.
+```
+
+The dashboard analyzes the sentence and displays the identified entities, grammatical structure, word transformations, and syntactic relationships.
 
 ## Future Improvements
 
-- Improve pose detection accuracy.
-- Add real-time video processing.
-- Implement pose tracking across video frames.
-- Add visual analytics and pose-based activity recognition.
-- Improve the user interface and overall experience.
+- Add support for multiple languages.
+- Introduce sentiment analysis.
+- Add keyword extraction and text summarization.
+- Support document and file uploads.
+- Improve dashboard visualizations.
+- Add downloadable analysis reports.
 
 ## Contributing
 
-Contributions, suggestions, and improvements are welcome. Feel free to fork this repository and submit a pull request.
+Contributions, suggestions, and improvements are welcome. Feel free to fork the repository and submit a pull request.
 
 ## License
 
-No license has been specified yet.
+No license has currently been specified for this project.
 
 ---
 
